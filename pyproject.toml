@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snippethub"
+version = "0.1.0"
+description = "Tiny CLI tool for managing personal code snippets locally."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "Tommy Wu" }
+]
+dependencies = []
+
+[project.scripts]
+snippethub = "snippethub.cli:main"
+
