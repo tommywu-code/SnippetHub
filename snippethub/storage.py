@@ -28,7 +28,14 @@ class SnippetStore:
         base = os.environ.get("SNIPPETHUB_HOME")
         if base:
             return Path(base).expanduser() / DEFAULT_DB_NAME
-        return Path.home() / ".config" / "snippethub" / DEFAULT_DB_NAME
+
+        config_home = os.environ.get("XDG_CONFIG_HOME")
+        if config_home:
+            base_dir = Path(config_home).expanduser()
+        else:
+            base_dir = Path.home() / ".config"
+
+        return base_dir / "snippethub" / DEFAULT_DB_NAME
 
     def _ensure_loaded(self) -> None:
         if self._loaded:
@@ -79,4 +86,3 @@ class SnippetStore:
         self._path.parent.mkdir(parents=True, exist_ok=True)
         with self._path.open("w", encoding="utf-8") as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
-
