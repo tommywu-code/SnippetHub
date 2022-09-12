@@ -46,7 +46,8 @@ snippethub remove 1
 
 Snippets are stored in a single JSON file.
 
-- By default: `~/.config/snippethub/snippethub_snippets.json`
-- Or if you set `SNIPPETHUB_HOME`, the file is created under that directory.
+- If `SNIPPETHUB_HOME` is set, the file is created under that directory.
+- Otherwise, if `XDG_CONFIG_HOME` is set, it is placed under that directory.
+- As a fallback, the file lives at `~/.config/snippethub/snippethub_snippets.json`.
 
 The format is intentionally simple so it can be inspected and backed up manually.
