@@ -57,6 +57,11 @@ def _build_parser() -> argparse.ArgumentParser:
         "--language",
         help="Filter by language",
     )
+    list_p.add_argument(
+        "--show-body",
+        action="store_true",
+        help="Print full snippet body instead of a single-line preview.",
+    )
 
     search_p = sub.add_parser("search", help="Search snippets by text")
     search_p.add_argument("query", help="Search text")
@@ -87,9 +92,20 @@ def _cmd_list(store: SnippetStore, args: argparse.Namespace) -> int:
         return 0
 
     for s in snippets:
-        preview = s.content.strip().splitlines()[:1]
-        first_line = preview[0] if preview else ""
-        print(f"[{s.id}] {s.title} ({s.language}) - {first_line}")
+        if args.show_body:
+            print(
+                dedent(
+                    f"""
+                    ----
+                    [{s.id}] {s.title} ({s.language})
+                    {s.content.rstrip()}
+                    """
+                ).strip()
+            )
+        else:
+            preview = s.content.strip().splitlines()[:1]
+            first_line = preview[0] if preview else ""
+            print(f\"[{s.id}] {s.title} ({s.language}) - {first_line}\")
     return 0
 
 
