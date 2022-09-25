@@ -1,5 +1,5 @@
-__pycache__/
-.venv/
 dist/
 AGENTS.md
 .pytest_cache/
+.venv/
+__pycache__/
