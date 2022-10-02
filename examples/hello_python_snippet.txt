@@ -1,0 +1,2 @@
+echo "print('hello from SnippetHub')" | snippethub add "hello-python" -l python
+
